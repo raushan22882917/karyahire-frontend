@@ -1,0 +1,311 @@
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=Noto+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Animations */
+@keyframes connectorLine {
+  from { height: 0; }
+  to { height: 100%; }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes bounce-x {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+/* Apply animations */
+.animate-connector-line {
+  animation: connectorLine 2s ease-out forwards;
+  animation-delay: 0.5s;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+.animate-bounce-x {
+  animation: bounce-x 1.5s ease-in-out infinite;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(214 31% 8%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(25 95% 53%);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(25 95% 45%);
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
+
+@layer base {
+  :root {
+    /* Dark theme base colors for consistent black backgrounds */
+    --background: 216 34% 7%;
+    --foreground: 0 0% 95%;
+
+    --card: 214 31% 9%;
+    --card-foreground: 0 0% 90%;
+
+    --popover: 216 34% 7%;
+    --popover-foreground: 0 0% 95%;
+
+    /* Primary colors based on orange theme for recruiting */
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 25 95% 60%;
+
+    /* Secondary and muted colors for dark theme */
+    --secondary: 214 31% 12%;
+    --secondary-foreground: 0 0% 85%;
+
+    --muted: 214 31% 8%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 25 95% 15%;
+    --accent-foreground: 25 95% 85%;
+
+    /* Error color */
+    --destructive: 359 69% 53%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Form-specific colors for dark theme */
+    --border: 214 31% 20%;
+    --input: 214 31% 10%;
+    --input-border: 214 31% 25%;
+    --ring: 25 95% 53%;
+
+    /* Text colors for dark theme */
+    --text-primary: 0 0% 95%;
+    --text-secondary: 0 0% 80%;
+    --text-muted: 0 0% 65%;
+    --text-error: 359 69% 53%;
+
+    /* Enhanced design tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(25 95% 53%), hsl(25 95% 60%));
+    --gradient-hero: linear-gradient(135deg, hsl(25 95% 53%), hsl(25 95% 45%), hsl(25 95% 55%));
+    --gradient-card: linear-gradient(145deg, hsl(214 31% 9%), hsl(214 31% 8%));
+    --gradient-bg: linear-gradient(135deg, hsl(216 34% 7%), hsl(214 31% 9%));
+    --gradient-dark: linear-gradient(135deg, hsl(216 34% 7%), hsl(214 31% 9%));
+    --gradient-dark-card: linear-gradient(145deg, hsl(216 34% 7%), hsl(214 31% 8%));
+    
+    --shadow-elegant: 0 10px 30px -10px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 40px hsl(25 95% 53% / 0.4);
+    --shadow-card: 0 20px 40px -12px hsl(0 0% 0% / 0.3);
+    --shadow-orange-glow: 0 0 40px hsl(25 95% 53% / 0.3);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    
+    /* Orange theme for recruiting */
+    --orange-primary: 25 95% 53%;
+    --orange-glow: 25 95% 60%;
+    --orange-dark: 25 95% 45%;
+
+    /* Form styling from wpforms */
+    --form-radius: 3px;
+    --button-radius: 3px;
+    --field-height: 43px;
+    --field-padding: 14px;
+    --button-height: 41px;
+    --button-padding: 15px;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 214 31% 8%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 25 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 25 95% 15%;
+    --sidebar-accent-foreground: 25 95% 85%;
+    --sidebar-border: 214 31% 20%;
+    --sidebar-ring: 25 95% 53%;
+  }
+
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Sans', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: hsl(var(--text-primary));
+  }
+  
+  /* Typography System */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    color: hsl(var(--text-primary));
+  }
+
+  h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  h4 {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  h5 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  h6 {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  p {
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: hsl(var(--text-primary));
+  }
+
+  /* Body text variations */
+  .text-lg {
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .text-sm {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: hsl(var(--text-secondary));
+  }
+  
+  /* Form styling based on wpforms */
+  input, textarea, select {
+    @apply bg-input border-input-border;
+    border-radius: var(--form-radius);
+    height: var(--field-height);
+    padding: 0 var(--field-padding);
+    font-size: 16px;
+    line-height: 19px;
+    font-family: 'Noto Sans', sans-serif;
+  }
+  
+  button {
+    border-radius: var(--button-radius);
+    min-height: var(--button-height);
+    padding: 0 var(--button-padding);
+    font-size: 17px;
+    font-family: 'Noto Sans', sans-serif;
+  }
+  
+  label {
+    @apply text-text-primary;
+    font-size: 16px;
+    line-height: 19px;
+    font-weight: 500;
+    font-family: 'Noto Sans', sans-serif;
+  }
+}
+
+/* Typography utility classes */
+@layer components {
+  .font-heading {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .font-body {
+    font-family: 'Noto Sans', sans-serif;
+  }
+
+  .text-heading-1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: hsl(var(--text-primary));
+  }
+
+  .text-heading-2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: hsl(var(--text-primary));
+  }
+
+  .text-heading-3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: hsl(var(--text-primary));
+  }
+
+  .text-body-lg {
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: hsl(var(--text-primary));
+  }
+
+  .text-body {
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: hsl(var(--text-primary));
+  }
+
+  .text-body-sm {
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: hsl(var(--text-secondary));
+  }
+}
